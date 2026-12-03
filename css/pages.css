@@ -210,12 +210,76 @@ body {
     border-top: 1px solid var(--home-border);
 }
 
+/* ---------- 表格（暖橙风格，覆盖主题 _table.scss） ---------- */
+
+/* 外层容器只负责横向滚动，外框与圆角在 table 上，保证内容与边框对齐 */
+.post .post-content .table-wrapper {
+    overflow-x: auto;
+    margin: 1.2em 0;
+}
+
 .post .post-content table {
-    border-color: var(--home-border);
+    display: table;
+    width: 100%;
+    border: 1px solid var(--home-border);
+    /* !important 用于覆盖个别文章内联 HTML 表格的 border-collapse:collapse，保证全局统一 */
+    border-collapse: separate !important;
+    border-spacing: 0;
+    border-radius: 10px;
+    font-size: 0.95em;
 }
 
 .post .post-content table th {
-    background: #fbf6f0;
+    background: var(--home-accent);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 16px;
+}
+
+.post .post-content table td {
+    background: var(--home-card);
+    color: var(--home-text);
+    border: none;
+    border-bottom: 1px solid var(--home-border);
+    border-right: 1px solid var(--home-border);
+    padding: 10px 16px;
+}
+
+/* 视觉最后一列不加竖线，避免与外框重叠。
+   由 table.js 按真实列位置标记 .last-col（rowspan 占位时 DOM :last-child 会错位） */
+.post .post-content table th.last-col,
+.post .post-content table td.last-col {
+    border-right: none;
+}
+
+/* 隔行浅米色，长表格更易读 */
+.post .post-content table tbody tr:nth-child(even) td {
+    background: var(--home-bg);
+}
+
+/* 行悬停变浅暖橙 */
+.post .post-content table tbody tr:hover td {
+    background: var(--home-accent-soft);
+}
+
+/* 最后一行去掉底部分隔线，避免与外边框重叠 */
+.post .post-content table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 含合并单元格（rowspan）的表格：按行交替染色会切分合并组，
+   这类表格取消斑马纹、统一白底，保证合并组内颜色一致 */
+.post .post-content table:has([rowspan]) tbody tr:nth-child(even) td {
+    background: var(--home-card);
+}
+
+/* 含合并单元格的表格取消悬停变色：
+   rowspan 大单元格只属于首行，其他行悬停时它不变色会造成颜色断层 */
+.post .post-content table:has([rowspan]) tbody tr:hover td {
+    background: var(--home-card);
 }
 
 .post .post-content code {
