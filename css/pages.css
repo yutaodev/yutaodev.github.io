@@ -212,13 +212,54 @@ body {
 
 /* ---------- 表格（暖橙风格，覆盖主题 _table.scss） ---------- */
 
-/* 外层容器只负责横向滚动，外框与圆角在 table 上，保证内容与边框对齐 */
+/* 外层容器：承载右侧“可滑动”提示，本身不滚动 */
 .post .post-content .table-wrapper {
-    overflow-x: auto;
+    position: relative;
     margin: 1.2em 0;
 }
 
-.post .post-content table {
+/* 内层：真正的横向滚动容器。表格放得下时不出滚动条，放不下才滑动 */
+.post .post-content .table-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #d9cfc2 transparent;
+}
+
+.post .post-content .table-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.post .post-content .table-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.post .post-content .table-scroll::-webkit-scrollbar-thumb {
+    background: #d9cfc2;
+    border-radius: 4px;
+}
+
+/* 可横向滚动时，右缘渐隐提示还有内容；滑到最右端自动隐藏 */
+.post .post-content .table-wrapper.is-scrollable::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 8px;
+    width: 36px;
+    pointer-events: none;
+    border-radius: 0 10px 10px 0;
+    background: linear-gradient(to left, rgba(193, 83, 31, 0.16), rgba(193, 83, 31, 0));
+    transition: opacity 0.2s;
+}
+
+.post .post-content .table-wrapper.at-end::after {
+    opacity: 0;
+}
+
+/* 以下表格样式统一限定在 .table-scroll 内，
+   避免误伤代码块（chroma 用 table 做行号排版） */
+.post .post-content .table-scroll table {
     display: table;
     width: 100%;
     border: 1px solid var(--home-border);
@@ -229,7 +270,7 @@ body {
     font-size: 0.95em;
 }
 
-.post .post-content table th {
+.post .post-content .table-scroll table th {
     background: var(--home-accent);
     color: #fff;
     font-weight: 600;
@@ -237,52 +278,64 @@ body {
     border: none;
     border-right: 1px solid rgba(255, 255, 255, 0.25);
     padding: 10px 16px;
+    /* 列宽下限：列多时不再把中文压成一字一行，表格超宽后由外层滑动 */
+    min-width: 6em;
 }
 
-.post .post-content table td {
+.post .post-content .table-scroll table td {
     background: var(--home-card);
     color: var(--home-text);
     border: none;
     border-bottom: 1px solid var(--home-border);
     border-right: 1px solid var(--home-border);
     padding: 10px 16px;
+    min-width: 6em;
+}
+
+/* 首列冻结：横向滑动时始终可见，避免滑到右侧后不知道在看哪一行 */
+.post .post-content .table-scroll table th:first-child,
+.post .post-content .table-scroll table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
 }
 
 /* 视觉最后一列不加竖线，避免与外框重叠。
    由 table.js 按真实列位置标记 .last-col（rowspan 占位时 DOM :last-child 会错位） */
-.post .post-content table th.last-col,
-.post .post-content table td.last-col {
+.post .post-content .table-scroll table th.last-col,
+.post .post-content .table-scroll table td.last-col {
     border-right: none;
 }
 
 /* 隔行浅米色，长表格更易读 */
-.post .post-content table tbody tr:nth-child(even) td {
+.post .post-content .table-scroll table tbody tr:nth-child(even) td {
     background: var(--home-bg);
 }
 
 /* 行悬停变浅暖橙 */
-.post .post-content table tbody tr:hover td {
+.post .post-content .table-scroll table tbody tr:hover td {
     background: var(--home-accent-soft);
 }
 
 /* 最后一行去掉底部分隔线，避免与外边框重叠 */
-.post .post-content table tbody tr:last-child td {
+.post .post-content .table-scroll table tbody tr:last-child td {
     border-bottom: none;
 }
 
 /* 含合并单元格（rowspan）的表格：按行交替染色会切分合并组，
    这类表格取消斑马纹、统一白底，保证合并组内颜色一致 */
-.post .post-content table:has([rowspan]) tbody tr:nth-child(even) td {
+.post .post-content .table-scroll table:has([rowspan]) tbody tr:nth-child(even) td {
     background: var(--home-card);
 }
 
 /* 含合并单元格的表格取消悬停变色：
    rowspan 大单元格只属于首行，其他行悬停时它不变色会造成颜色断层 */
-.post .post-content table:has([rowspan]) tbody tr:hover td {
+.post .post-content .table-scroll table:has([rowspan]) tbody tr:hover td {
     background: var(--home-card);
 }
 
-.post .post-content code {
+/* 行内代码（代码块内的 code 由 copy-to-clipboard.css 接管） */
+.post .post-content :not(pre) > code {
     background: #f7f1ea;
 }
 
