@@ -91,7 +91,7 @@
   <meta itemprop="description" content="外汇基础知识">
   <meta itemprop="datePublished" content="2012-06-11T16:16:58+08:00">
   <meta itemprop="dateModified" content="2012-06-11T16:16:58+08:00">
-  <meta itemprop="wordCount" content="6438">
+  <meta itemprop="wordCount" content="6866">
   <meta itemprop="keywords" content="外汇基础知识">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="外汇基础知识">
@@ -544,8 +544,8 @@
 
   <div class="post-meta__right">
     <span class="post-meta-more">
-        约 6438 字 -
-        预计阅读 13 分钟
+        约 6866 字 -
+        预计阅读 14 分钟
       </span>
 
     <div class="post-meta-category">
@@ -734,6 +734,65 @@ $$SP=7.2090-7.2000=+0.0090=\boldsymbol{+90BP（升水）}$$</p>
 3M掉期点：56.68 /56.99 bp<br>
 Bid =56.68 − 18.85 = <strong>37.83 bp</strong><br>
 Offer =56.99 − 18.69 = <strong>38.30 bp</strong></p>
+<table>
+<thead>
+<tr>
+<th>客户方向</th>
+<th>近端 1M：客户动作</th>
+<th>近端：做市商动作</th>
+<th>近端客户吃价</th>
+<th>近端汇率</th>
+<th>近端客户现金流</th>
+<th>远端 3M：客户动作</th>
+<th>远端：做市商动作</th>
+<th>远端客户吃价</th>
+<th>远端汇率</th>
+<th>远端客户现金流</th>
+<th>净现金流公式</th>
+<th>客户净结果</th>
+<th>若 Bid/Offer=做市商买/卖 base X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>客户近端买 X、远端卖 X</strong></td>
+<td>客户买 X</td>
+<td>做市商卖 X</td>
+<td>1M <strong>Offer = 18.85</strong></td>
+<td>$F_{1M}=S+18.85$bp</td>
+<td>客户<strong>付 Y、收 X</strong></td>
+<td>客户卖 X</td>
+<td>做市商买 X</td>
+<td>3M <strong>Bid = 56.68</strong></td>
+<td>$F_{3M}=S+56.68$bp</td>
+<td>客户<strong>收 Y、付 X</strong></td>
+<td>$F_{3M}-F_{1M}=(S+56.68)-(S+18.85)=56.68-18.85=+37.83$bp</td>
+<td>客户净<strong>收 37.83 bp 的 Y</strong></td>
+<td>客户近端吃 Offer + 远端吃 Bid；整体对应做市商<strong>卖近端、买远端</strong>，客户吃做市商 <strong>Offer 组合</strong></td>
+</tr>
+<tr>
+<td><strong>客户近端卖 X、远端买 X</strong></td>
+<td>客户卖 X</td>
+<td>做市商买 X</td>
+<td>1M <strong>Bid = 18.69</strong></td>
+<td>$F_{1M}=S+18.69$bp</td>
+<td>客户<strong>收 Y、付 X</strong></td>
+<td>客户买 X</td>
+<td>做市商卖 X</td>
+<td>3M <strong>Offer = 56.99</strong></td>
+<td>$F_{3M}=S+56.99$bp</td>
+<td>客户<strong>付 Y、收 X</strong></td>
+<td>$F_{1M}-F_{3M}=(S+18.69)-(S+56.99)=18.69-56.99=-38.30$bp</td>
+<td>客户净<strong>付 38.30 bp 的 Y</strong></td>
+<td>客户近端吃 Bid + 远端吃 Offer；整体对应做市商<strong>买近端、卖远端</strong>，客户吃做市商 <strong>Bid 组合</strong></td>
+</tr>
+</tbody>
+</table>
+<p>一句话读表：</p>
+<ul>
+<li><strong>客户近端买 X、远端卖 X</strong>：近端付 Y 买 X，远端卖 X 收 Y；远端收的 Y 比近端付的 Y 多 <strong>37.83bp</strong>，所以客户<strong>收 37.83bp</strong>。</li>
+<li><strong>客户近端卖 X、远端买 X</strong>：近端卖 X 收 Y，远端买 X 付 Y；远端付的 Y 比近端收的 Y 多 <strong>38.30bp</strong>，所以客户<strong>付 38.30bp</strong>。</li>
+</ul>
 <blockquote>
 <p>掉期点 = 远期汇率 − 近端汇率，单位 BP（基点）</p>
 </blockquote>

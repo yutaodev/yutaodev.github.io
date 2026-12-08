@@ -15,6 +15,9 @@
             totalCols += c.colSpan || 1;
         });
 
+        // 列数很多的宽表格：单元格不换行，行高才不会纵向被撑开（横向滑动变长）
+        if (totalCols >= 8) table.classList.add("table-wide");
+
         var occupied = []; // 每列被 rowspan 占用的剩余行数
         rows.forEach(function (row) {
             var col = 0;

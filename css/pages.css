@@ -267,7 +267,8 @@ body {
     border-collapse: separate !important;
     border-spacing: 0;
     border-radius: 10px;
-    font-size: 0.95em;
+    font-size: 0.92em;
+    line-height: 1.45;
 }
 
 .post .post-content .table-scroll table th {
@@ -277,9 +278,9 @@ body {
     text-align: left;
     border: none;
     border-right: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 10px 16px;
+    padding: 7px 12px;
     /* 列宽下限：列多时不再把中文压成一字一行，表格超宽后由外层滑动 */
-    min-width: 6em;
+    min-width: 7.5em;
 }
 
 .post .post-content .table-scroll table td {
@@ -288,8 +289,17 @@ body {
     border: none;
     border-bottom: 1px solid var(--home-border);
     border-right: 1px solid var(--home-border);
-    padding: 10px 16px;
-    min-width: 6em;
+    padding: 7px 12px;
+    min-width: 7.5em;
+}
+
+/* 列数 ≥8 的宽表格：单元格不换行，行高保持单行；
+   代价是表格更宽，需要横向滑动 */
+.post .post-content .table-scroll table.table-wide th,
+.post .post-content .table-scroll table.table-wide td {
+    white-space: nowrap;
+    padding: 5px 10px;
+    line-height: 1.35;
 }
 
 /* 首列冻结：横向滑动时始终可见，避免滑到右侧后不知道在看哪一行 */
