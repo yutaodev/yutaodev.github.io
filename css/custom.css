@@ -53,20 +53,24 @@ nav.toc,
 }
 
 /* 目录整体限制在视口内：顶部对齐导航栏，底部不超出屏幕，
-   超出部分由 .toc-content 内部滚动，避免底部被顶到屏幕外 */
-.content-wrapper nav.toc {
-    top: 96px; /* 72 导航 + 24 间距 */
-    max-height: calc(100vh - 120px);
-    display: flex;
-    flex-direction: column;
-}
+   超出部分由 .toc-content 内部滚动，避免底部被顶到屏幕外。
+   必须限定桌面宽度：≤1080px 时主题用 display:none 隐藏目录，
+   这里的 display:flex 若不限定宽度会覆盖隐藏规则，导致手机上目录挡住正文 */
+@media screen and (min-width: 1081px) {
+    .content-wrapper nav.toc {
+        top: 96px; /* 72 导航 + 24 间距 */
+        max-height: calc(100vh - 120px);
+        display: flex;
+        flex-direction: column;
+    }
 
-.content-wrapper .toc-content {
-    max-height: none;
-    flex: 1 1 auto;
-    min-height: 0; /* flex 子项可收缩，内部才能出现滚动条 */
-    overflow-y: auto;
-    overscroll-behavior: contain; /* 滚到尽头不带动整页 */
+    .content-wrapper .toc-content {
+        max-height: none;
+        flex: 1 1 auto;
+        min-height: 0; /* flex 子项可收缩，内部才能出现滚动条 */
+        overflow-y: auto;
+        overscroll-behavior: contain; /* 滚到尽头不带动整页 */
+    }
 }
 
 /* 响应式调整 */
